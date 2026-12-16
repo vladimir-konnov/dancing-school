@@ -11,7 +11,7 @@ Role.create(name: 'admin') unless Role.exists?(name: 'admin')
 # teacher role
 Role.create(name: 'teacher') unless Role.exists?(name: 'teacher')
 
-admin_email = User::ADMIN_USER_EMAIL
+admin_email = User::MAIN_ADMIN_USER_EMAIL
 admin_user = User.find_by_email admin_email
 if admin_user.nil?
   admin_password = ENV['ADMIN_PASSWORD']

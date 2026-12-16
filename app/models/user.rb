@@ -1,5 +1,8 @@
 class User < ApplicationRecord
-  ADMIN_USER_EMAIL = 'admin@dandance.com'
+  MAIN_ADMIN_USER_EMAIL = 'admin@dandance.com'.freeze
+  SECOND_ADMIN_USER_EMAIL = 'e11ka@yandex.ru'.freeze
+  THIRD_ADMIN_USER_EMAIL = 'artemgorbunov7@gmail.com'.freeze
+  SUPER_ADMINS_GROUP = [MAIN_ADMIN_USER_EMAIL, SECOND_ADMIN_USER_EMAIL, THIRD_ADMIN_USER_EMAIL].freeze
 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
@@ -16,7 +19,7 @@ class User < ApplicationRecord
   validates_presence_of :firstname, :lastname
   validates_inclusion_of :banned, in: [true, false]
 
-  scope :ordinary_users, -> { where.not(email: ADMIN_USER_EMAIL) }
+  scope :ordinary_users, -> { where.not(email: SUPER_ADMINS_GROUP) }
   scope :not_hidden, -> { where(hidden: false) }
 
   def name
@@ -36,10 +39,10 @@ class User < ApplicationRecord
   end
 
   def administrator_user?
-    email == ADMIN_USER_EMAIL
+    SUPER_ADMINS_GROUP.include? email
   end
 
   def self.superadmin
-    User.where(email: ADMIN_USER_EMAIL).first
+    User.where(email: MAIN_ADMIN_USER_EMAIL).first
   end
 end
