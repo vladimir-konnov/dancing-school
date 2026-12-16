@@ -19,7 +19,7 @@ class User < ApplicationRecord
   validates_presence_of :firstname, :lastname
   validates_inclusion_of :banned, in: [true, false]
 
-  scope :ordinary_users, -> { where.not(email: SUPER_ADMINS_GROUP) }
+  scope :ordinary_users, -> { where.not(email: MAIN_ADMIN_USER_EMAIL) }
   scope :not_hidden, -> { where(hidden: false) }
 
   def name
